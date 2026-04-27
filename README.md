@@ -1,10 +1,9 @@
 # Anirudh Chinan Edathil — Portfolio
 
-Personal portfolio website for Anirudh Chinan Edathil, Data Engineer & Analytics Specialist based in Canada.
 
 ## Live Site
 
-Hosted on GitHub Pages: `https://<your-username>.github.io/<repo-name>/`
+Hosted on GitHub Pages: `https://ace97.github.io/`
 
 ## Stack
 
@@ -27,12 +26,3 @@ Portfolio/
 3. Set source to `main` branch, `/ (root)`
 4. Site will be live at `https://<your-username>.github.io/<repo-name>/`
 
-## Sections
-
-- **Hero** — Introduction, stats, and social links
-- **About** — Bio and technology skill tags
-- **Experience** — Work history (IQVIA, TCS, Staffed Up, Q Burst)
-- **Projects** — Selected data engineering projects
-- **Certifications** — Databricks, Power BI, Azure, AWS, Terraform
-- **Education** — St Clair College, APJ Abdul Kalam Technological University
-- **Contact** — Email, phone, LinkedIn, GitHub
