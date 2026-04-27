@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anirudh Chinan Edathil — Data Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0c0c15;
+      --surface:   #13131f;
+      --surface2:  #1a1a2b;
+      --border:    #222236;
+      --text:      #e8e8f0;
+      --muted:     #8888aa;
+      --purple:    #7b68ee;
+      --teal:      #00c9a0;
+      --orange:    #ff7b47;
+      --gold:      #f5c542;
+      --blue:      #4a9eff;
+      --red:       #ff5566;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(12, 12, 21, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--purple); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-inner { max-width: 680px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.04em;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 .accent { color: var(--purple); }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #9580ff; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-1px); }
+    .hero-social { display: flex; gap: 1rem; }
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--purple); color: var(--purple); }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 480px;
+      font-size: 0.92rem;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--purple); }
+    .skill-tag.purple { border-color: rgba(123,104,238,0.4); color: var(--purple); }
+    .skill-tag.teal   { border-color: rgba(0,201,160,0.4); color: var(--teal); }
+    .skill-tag.orange { border-color: rgba(255,123,71,0.4); color: var(--orange); }
+    .skill-tag.blue   { border-color: rgba(74,158,255,0.4); color: var(--blue); }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .exp-card:hover { border-color: var(--purple); transform: translateX(4px); }
+    .exp-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diamond {
+      width: 32px; height: 32px;
+      transform: rotate(45deg);
+      border-radius: 4px;
+    }
+    .exp-body {}
+    .exp-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .exp-role { font-weight: 700; font-size: 1rem; }
+    .exp-company { color: var(--muted); font-size: 0.85rem; margin-top: 0.1rem; }
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .exp-bullets { margin-top: 0.8rem; padding-left: 1rem; }
+    .exp-bullets li { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.35rem; line-height: 1.6; }
+    .exp-bullets li::marker { color: var(--purple); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.2rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+    .project-icon {
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .project-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.65; margin-bottom: 1rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cert-card:hover { transform: translateY(-2px); }
+    .cert-card.gold:hover  { border-color: var(--gold); }
+    .cert-card.blue:hover  { border-color: var(--blue); }
+    .cert-card.teal:hover  { border-color: var(--teal); }
+    .cert-card.orange:hover{ border-color: var(--orange); }
+    .cert-card.purple:hover{ border-color: var(--purple); }
+    .cert-badge {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+    }
+    .cert-info {}
+    .cert-name { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+    .cert-issuer { color: var(--muted); font-size: 0.78rem; margin-top: 0.25rem; }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: var(--orange); }
+    .edu-left { display: flex; align-items: center; gap: 1rem; }
+    .edu-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(255,123,71,0.12);
+      border: 1px solid rgba(255,123,71,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .edu-degree { font-weight: 600; font-size: 0.92rem; }
+    .edu-school { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+    .edu-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-text h2 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+    .contact-text p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--purple); }
+    .contact-item-icon {
+      width: 36px; height: 36px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── FADE IN ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+    .fade-up:nth-child(5) { transition-delay: 0.4s; }
+    .fade-up:nth-child(6) { transition-delay: 0.5s; }
+
+    /* ── GLOW DIVIDER ── */
+    .glow-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple), transparent);
+      opacity: 0.4;
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.2rem; }
+      .hero { padding: 6rem 1.2rem 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      .exp-card { grid-template-columns: 1fr; }
+      .exp-icon { display: none; }
+    }
+
+    /* ── GLOW BG ── */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 10%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(123,104,238,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero { position: relative; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ACE<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="Anirudh_Chinan_Edathil_Resume.pdf" class="btn btn-outline" style="padding:0.45rem 1rem;font-size:0.8rem;" download>Resume</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>
+      Data Engineer &amp;<br/>
+      <span class="accent">Analytics</span> Specialist.
+    </h1>
+    <p class="hero-sub">
+      Building robust data pipelines and turning raw data into actionable insights.
+      Over 4 years of engineering cloud-native solutions across pharma, tech, and SaaS.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-outline">View experience</a>
+    </div>
+    <div class="hero-social">
+      <a href="mailto:anirudhce@gmail.com" class="social-link" title="Email">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/anirudhce" class="social-link" title="LinkedIn" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="https://github.com/ace97" class="social-link" title="GitHub" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val" style="color:var(--purple)">4</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div>
+        <div class="stat-val" style="color:var(--teal)">5</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div>
+        <div class="stat-val" style="color:var(--orange)">4</div>
+        <div class="stat-label">Companies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About me</div>
+    <h2 class="section-title">Turning data into decisions.</h2>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>
+          I'm <strong>Anirudh Chinan Edathil</strong>, a Data Engineer based in <strong>Canada</strong> with a
+          passion for building scalable, cloud-native data infrastructure. Currently at <strong>IQVIA</strong>,
+          I design and maintain pipelines that power healthcare analytics at scale.
+        </p>
+        <p>
+          My background spans the full data lifecycle — from ingestion and transformation to
+          warehousing, orchestration, and BI delivery. I care deeply about data quality,
+          pipeline reliability, and making insights accessible to business stakeholders.
+        </p>
+        <p>
+          Outside of work I enjoy exploring emerging data tooling, contributing to open-source
+          projects, and staying current with the evolving cloud data ecosystem.
+        </p>
+      </div>
+      <div class="fade-up">
+        <p style="font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem;">Core Technologies</p>
+        <div class="skills-grid">
+          <span class="skill-tag purple">Python</span>
+          <span class="skill-tag purple">SQL</span>
+          <span class="skill-tag purple">PySpark</span>
+          <span class="skill-tag teal">Databricks</span>
+          <span class="skill-tag teal">Delta Lake</span>
+          <span class="skill-tag teal">Apache Spark</span>
+          <span class="skill-tag blue">Azure</span>
+          <span class="skill-tag blue">AWS</span>
+          <span class="skill-tag blue">Azure Data Factory</span>
+          <span class="skill-tag blue">Azure Synapse</span>
+          <span class="skill-tag orange">Power BI</span>
+          <span class="skill-tag orange">Tableau</span>
+          <span class="skill-tag ">dbt</span>
+          <span class="skill-tag ">Airflow</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag ">Kafka</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Work history</div>
+    <h2 class="section-title">Real-World Experience.</h2>
+    <p class="section-sub">A track record of building reliable data systems across healthcare, consulting, and tech.</p>
+    <div class="exp-list">
+
+      <div class="exp-card fade-up">
+        <div class="exp-icon">
+          <div class="diamond" style="background:rgba(123,104,238,0.2);border:2px solid var(--purple);"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Data Engineer</div>
+              <div class="exp-company">IQVIA</div>
+            </div>
+            <span class="exp-date">2024 — Present</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Design and maintain end-to-end data pipelines processing clinical and commercial pharma datasets using Azure Data Factory and Databricks.</li>
+            <li>Implement medallion (bronze/silver/gold) architecture on Delta Lake, improving data quality SLAs and reducing query times by 40%.</li>
+            <li>Collaborate with analytics teams to deliver Power BI dashboards driving commercial strategy decisions.</li>
+            <li>Automate infrastructure provisioning using Terraform, cutting environment setup time from days to hours.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-icon">
+          <div class="diamond" style="background:rgba(0,201,160,0.15);border:2px solid var(--teal);"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Data Analyst</div>
+              <div class="exp-company">Tata Consultancy Services (TCS)</div>
+            </div>
+            <span class="exp-date">2019 — 2021</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Developed and optimized SQL-based ETL workflows for enterprise clients across finance and retail verticals.</li>
+            <li>Built automated reporting solutions in Python that replaced manual Excel processes, saving 20+ hours per week.</li>
+            <li>Worked within Agile delivery teams to deliver data products aligned to business KPIs on tight timelines.</li>
+            <li>Maintained data warehouse schemas and performed root-cause analysis for data quality incidents.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-icon">
+          <div class="diamond" style="background:rgba(255,123,71,0.15);border:2px solid var(--orange);"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Data Analyst Intern</div>
+              <div class="exp-company">Staffed Up</div>
+            </div>
+            <span class="exp-date">2023</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Analyzed workforce and staffing data to surface operational trends using Python and SQL.</li>
+            <li>Built interactive dashboards in Power BI to visualize hiring pipeline metrics for leadership reviews.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-icon">
+          <div class="diamond" style="background:rgba(74,158,255,0.15);border:2px solid var(--blue);"></div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Software Engineering Intern</div>
+              <div class="exp-company">Q Burst Technologies</div>
+            </div>
+            <span class="exp-date">2018</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Contributed to data collection and preprocessing pipelines for an internal analytics product.</li>
+            <li>Gained foundational exposure to cloud infrastructure and data storage systems.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Selected work</div>
+    <h2 class="section-title">Projects &amp; Impact.</h2>
+    <p class="section-sub">Data engineering and analytics work that made a measurable difference.</p>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="8" y="8" width="20" height="20" transform="rotate(45 18 18)" fill="rgba(123,104,238,0.15)" stroke="var(--purple)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-title">Clinical Data Pipeline Platform</div>
+        <div class="project-desc">End-to-end ingestion and transformation platform for multi-source clinical trial data, delivering curated datasets to analytics teams 3x faster than the previous process.</div>
+        <div class="project-tags">
+          <span class="project-tag">Azure Data Factory</span>
+          <span class="project-tag">Databricks</span>
+          <span class="project-tag">Delta Lake</span>
+          <span class="project-tag">PySpark</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="8" y="8" width="20" height="20" transform="rotate(45 18 18)" fill="rgba(0,201,160,0.12)" stroke="var(--teal)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-title">Real-Time Analytics Dashboard</div>
+        <div class="project-desc">Streaming pipeline using Kafka and Spark Structured Streaming, feeding a Power BI live dashboard with commercial KPIs. Reduced reporting latency from T+1 day to near-real-time.</div>
+        <div class="project-tags">
+          <span class="project-tag">Apache Kafka</span>
+          <span class="project-tag">Spark Streaming</span>
+          <span class="project-tag">Power BI</span>
+          <span class="project-tag">Azure Event Hubs</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="8" y="8" width="20" height="20" transform="rotate(45 18 18)" fill="rgba(255,123,71,0.12)" stroke="var(--orange)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-title">Cloud Data Warehouse Migration</div>
+        <div class="project-desc">Led migration of legacy on-prem SQL Server data warehouse to Azure Synapse Analytics, with automated dbt transformations and full data lineage documentation.</div>
+        <div class="project-tags">
+          <span class="project-tag">Azure Synapse</span>
+          <span class="project-tag">dbt</span>
+          <span class="project-tag">Terraform</span>
+          <span class="project-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect x="8" y="8" width="20" height="20" transform="rotate(45 18 18)" fill="rgba(74,158,255,0.12)" stroke="var(--blue)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-title">Automated Reporting Engine</div>
+        <div class="project-desc">Python-based automation replacing 20+ hours of weekly manual Excel reporting at TCS. Scheduled via Airflow, outputs formatted Excel/PDF reports delivered to stakeholders automatically.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Apache Airflow</span>
+          <span class="project-tag">SQL</span>
+          <span class="project-tag">Pandas</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications.</h2>
+    <p class="section-sub">Validated expertise across the modern data and cloud engineering stack.</p>
+    <div class="certs-grid">
+
+      <div class="cert-card gold fade-up">
+        <div class="cert-badge" style="background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.3);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="var(--gold)" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Databricks Certified Data Engineer Associate</div>
+          <div class="cert-issuer">Databricks</div>
+        </div>
+      </div>
+
+      <div class="cert-card blue fade-up">
+        <div class="cert-badge" style="background:rgba(74,158,255,0.12);border:1px solid rgba(74,158,255,0.3);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="var(--blue)" stroke-width="1.8"/>
+            <path d="M8 12h8M12 8v8" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Microsoft Power BI Data Analyst (PL-300)</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+      </div>
+
+      <div class="cert-card teal fade-up">
+        <div class="cert-badge" style="background:rgba(0,201,160,0.12);border:1px solid rgba(0,201,160,0.3);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+            <path d="M8 12l3 3 5-6" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">Azure Data Fundamentals (DP-900)</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+      </div>
+
+      <div class="cert-card orange fade-up">
+        <div class="cert-badge" style="background:rgba(255,123,71,0.12);border:1px solid rgba(255,123,71,0.3);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z" fill="none" stroke="var(--orange)" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">AWS Certified Developer – Associate</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+      </div>
+
+      <div class="cert-card purple fade-up">
+        <div class="cert-badge" style="background:rgba(123,104,238,0.12);border:1px solid rgba(123,104,238,0.3);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 22,8 22,16 12,22 2,16 2,8" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cert-info">
+          <div class="cert-name">HashiCorp Terraform Associate</div>
+          <div class="cert-issuer">HashiCorp</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic Foundation.</h2>
+    <p class="section-sub" style="margin-bottom:2rem;">The studies and experiences that shaped my technical thinking.</p>
+    <div class="edu-list">
+
+      <div class="edu-card fade-up">
+        <div class="edu-left">
+          <div class="edu-icon">&#127979;</div>
+          <div>
+            <div class="edu-degree">P.G. Diploma in Data Analytics for Business</div>
+            <div class="edu-school">St Clair College, Windsor</div>
+          </div>
+        </div>
+        <span class="edu-date">2021 — 2023</span>
+      </div>
+
+      <div class="edu-card fade-up">
+        <div class="edu-left">
+          <div class="edu-icon">&#127979;</div>
+          <div>
+            <div class="edu-degree">Bachelor of Technology — Computer Science &amp; Engineering</div>
+            <div class="edu-school">APJ Abdul Kalam Technological University</div>
+          </div>
+        </div>
+        <span class="edu-date">2015 — 2019</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Get in touch</div>
+        <h2 class="section-title" style="margin-bottom:0.8rem;">Let's work together.</h2>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:1.5rem;">
+          Whether you have a data engineering challenge, a role to fill, or just want to connect — my inbox is open.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:anirudhce@gmail.com" class="contact-item">
+            <div class="contact-item-icon">&#9993;</div>
+            anirudhce@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/anirudhce" class="contact-item" target="_blank" rel="noopener">
+            <div class="contact-item-icon">in</div>
+            linkedin.com/in/anirudhce
+          </a>
+          <a href="https://github.com/ace97" class="contact-item" target="_blank" rel="noopener">
+            <div class="contact-item-icon" style="font-size:0.75rem;font-weight:700;">GH</div>
+            github.com/ace97
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Anirudh Chinan Edathil &mdash; Data Engineer &amp; Analytics Specialist &mdash; Canada</p>
+  <p style="margin-top:0.3rem;opacity:0.5;">Built with HTML, CSS &amp; vanilla JS &mdash; hosted on GitHub Pages</p>
+</footer>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--text)' : '';
+    });
+  });
+
+
+</script>
+</body>
+</html>
